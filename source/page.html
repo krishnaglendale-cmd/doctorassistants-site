@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor, your Assistant</title>
+<meta name="claude:search" content="A website for Doctor, your Assistant, a doctor-to-doctor opinion service from Cell Health, with a Second Opinion service and the free BAPU medicine price app. Visitors read how the service works and chat with a help assistant that explains the three services in seven Indian languages. Clean blue and white medical look with a saffron accent and a floating chat window.">
+<meta name="description" content="Doctor, your Assistant, from Cell Health: for doctors, an evidence-based AI opinion and a specialist's signed opinion on a case, for AYUSH, homeopathy and MBBS doctors. Also Second Opinion for patients and BAPU, the free medicine price check.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c151b);--ink:light-dark(#0e1c24,#eef5f8);--soft:light-dark(#4b5d67,#b4c5cd);--line:light-dark(#c8d6dd,#30434e);--panel:light-dark(#eef4f7,#15232c);--blue:light-dark(#145a80,#6cc0ea);--band:#123f5a;--saffron:#ff9933;--bub:light-dark(#e2f2fa,#10303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#fff}
+header .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none;margin-right:auto}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.8}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px solid #ffffff55;background:#0e3248;color:#fff;padding:0 8px}
+.hero{background:var(--band);color:#fff;padding:28px 0 56px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:0 0 16px;font-weight:800}
+.lead{font-size:17px;max-width:60ch;opacity:.92;margin:0 0 22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:0}
+.btn.p{background:var(--saffron);color:#1b1200}
+.btn.g{background:transparent;color:#fff;border:2px solid #ffffff99}
+.trial{margin-top:14px;font-size:14px;opacity:.8}
+.art svg{width:100%;height:auto;display:block}
+section{padding:56px 0}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 26px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--panel);border-radius:14px;padding:20px;position:relative}
+.step b{display:flex;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--bg);align-items:center;justify-content:center;margin-bottom:10px}
+.svc{background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:22px}
+.who{font-size:14px;font-weight:700;color:var(--blue)}
+.card p{margin:0 0 6px;color:var(--soft)}
+.card a,.card span.soon{margin-top:auto;font-weight:700}
+.soon{display:inline-block;align-self:flex-start;background:var(--saffron);color:#1b1200;border-radius:99px;padding:4px 12px;font-size:14px}
+.note{margin-top:22px;font-weight:700}
+footer{background:var(--band);color:#fff;padding:26px 0 96px;font-size:14px}
+footer p{margin:4px 0;opacity:.88}
+/* help assistant */
+#fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--saffron);color:#1b1200;border:0;border-radius:99px;min-height:56px;padding:0 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 20px #0005;cursor:pointer}
+#peek{position:fixed;right:16px;bottom:84px;z-index:20;max-width:280px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:12px 14px;box-shadow:0 6px 20px #0003;font-size:15px;display:none;cursor:pointer}
+#chat{position:fixed;right:16px;bottom:16px;z-index:30;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #0006;display:none;flex-direction:column;overflow:hidden}
+#chat.on{display:flex}
+.ch{background:var(--band);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ch b{margin-right:auto}
+.ch button{background:none;border:0;color:#fff;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.a{background:var(--bub);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--blue);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.m.wt{opacity:.7;font-style:italic}
+#chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 8px}
+#chips button{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--blue);color:var(--blue);background:none;border-radius:99px;padding:0 12px;cursor:pointer;text-align:start}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+form input{flex:1;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+form button{min-height:46px}
+.priv{font-size:12.5px;color:var(--soft);padding:0 14px 10px;margin:0}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}.steps,.cards,.cards.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav{display:none}}
+@media(prefers-reduced-motion:no-preference){#peek{animation:up .4s ease}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff9933"/><path d="M10 9v7a6 6 0 0 0 12 0V9" fill="none" stroke="#123f5a" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="22" r="3.5" fill="#123f5a"/><path d="M16 22v2a6 6 0 0 0 9 1" fill="none" stroke="#123f5a" stroke-width="3"/></svg><span>Doctor, your Assistant<small>from Cell Health</small></span></a>
+ <nav><a href="#services" data-t="nav1"></a><a href="#how" data-t="nav2"></a><a href="#" class="openchat" data-t="nav3"></a></nav>
+ <label><span hidden>Language</span><select id="lang" aria-label="Language"></select></label>
+</div></header>
+<div class="hero" id="top"><div class="w">
+ <div>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="btns"><a class="btn p" href="https://krishnaglendale-cmd.github.io/doctor-assistant/" data-t="open"></a><button class="btn g openchat" data-t="ask"></button></div>
+  <p class="trial" data-t="trial"></p>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 440 340">
+   <rect x="34" y="40" width="210" height="270" rx="16" fill="#ffffff"/>
+   <rect x="34" y="40" width="210" height="46" rx="16" fill="#e2f2fa"/><rect x="34" y="70" width="210" height="16" fill="#e2f2fa"/>
+   <text x="54" y="69" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#123f5a">Case report</text>
+   <g fill="#c8d6dd"><rect x="54" y="106" width="150" height="9" rx="4"/><rect x="54" y="126" width="120" height="9" rx="4"/><rect x="54" y="146" width="160" height="9" rx="4"/></g>
+   <rect x="54" y="170" width="170" height="30" rx="8" fill="#fff1cc"/><rect x="66" y="181" width="110" height="8" rx="4" fill="#e0a43a"/>
+   <polyline points="54,250 84,236 108,244 136,212 160,224 190,196 222,206" fill="none" stroke="#145a80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+   <rect x="54" y="272" width="90" height="9" rx="4" fill="#c8d6dd"/>
+   <rect x="196" y="18" width="220" height="92" rx="16" fill="#ff9933"/>
+   <text x="216" y="52" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#1b1200">AI opinion</text>
+   <text x="216" y="76" font-family="Manrope,sans-serif" font-size="13" fill="#1b1200">EvidenceMD · PubMed</text>
+   <text x="216" y="94" font-family="Manrope,sans-serif" font-size="13" fill="#1b1200">Cochrane · evidence-based</text>
+   <rect x="214" y="196" width="206" height="118" rx="16" fill="#0e3248" stroke="#6cc0ea" stroke-width="2"/>
+   <circle cx="248" cy="232" r="18" fill="#6cc0ea"/><path d="M239 232l7 7 12-14" fill="none" stroke="#0e3248" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="276" y="228" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#ffffff">Specialist</text>
+   <text x="276" y="246" font-family="Manrope,sans-serif" font-size="13" fill="#b4c5cd">own opinion, signed</text>
+   <path d="M236 284c22-18 34 14 56-2s30-10 44 2" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+   <path d="M150 110c40-30 40-40 46-52" fill="none" stroke="#ff9933" stroke-width="3" stroke-dasharray="6 6"/>
+   <path d="M244 240c-20 10-24 20-26 30" fill="none" stroke="#6cc0ea" stroke-width="3" stroke-dasharray="6 6"/>
+  </svg>
+ </div>
+</div></div>
+<section id="how"><div class="w">
+ <h2 data-t="howT"></h2>
+ <div class="steps">
+  <div class="step"><b>1</b><span data-t="s1"></span></div>
+  <div class="step"><b>2</b><span data-t="s2"></span></div>
+  <div class="step"><b>3</b><span data-t="s3"></span></div>
+  <div class="step"><b>4</b><span data-t="s4"></span></div>
+ </div>
+</div></section>
+<section id="who"><div class="w">
+ <h2 data-t="wT"></h2>
+ <div class="cards two">
+  <div class="card"><h3 data-t="w1t"></h3><p data-t="w1d"></p></div>
+  <div class="card"><h3 data-t="w2t"></h3><p data-t="w2d"></p></div>
+ </div>
+</div></section>
+<section class="svc" id="services"><div class="w">
+ <h2 data-t="svT"></h2>
+ <div class="cards">
+  <div class="card"><span class="who" data-t="c1w"></span><h3 data-t="c1t"></h3><p data-t="c1d"></p><a href="https://krishnaglendale-cmd.github.io/doctor-assistant/" data-t="c1l"></a></div>
+  <div class="card"><span class="who" data-t="c2w"></span><h3 data-t="svc"></h3><p data-t="c2d"></p><span class="soon" data-t="soon"></span></div>
+  <div class="card"><span class="who" data-t="c3w"></span><h3 data-t="c3t"></h3><p data-t="c3d"></p><a href="https://bapu.info" data-t="c3l"></a></div>
+ </div>
+ <p class="note" data-t="note"></p>
+</div></section>
+<footer><div class="w">
+ <p>Fast and efficient · Clinical accuracy · Patient-centric design</p>
+ <p>Powered by Cell Health and Team Krishna</p>
+</div></footer>
+
+<div id="peek" role="button" tabindex="0"></div>
+<button id="fab" class="openchat"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span data-t="hT"></span></button>
+<div id="chat" role="dialog" aria-labelledby="chT">
+ <div class="ch"><b id="chT" data-t="hT"></b><button id="x" data-t="close"></button></div>
+ <div id="log" aria-live="polite"></div>
+ <div id="chips"></div>
+ <form id="f"><input id="q" autocomplete="off" maxlength="500"><button class="btn p" data-t="send"></button></form>
+ <p class="priv" data-t="priv"></p>
+</div>
+
+<script>/*STRINGS*/</script>
+<script>
+{
+const SERVER='https://echbukqqyotrojhixgze.supabase.co/functions/v1/site-helper';
+const SYSTEM=/*SYSTEM*/;
+const $=i=>document.getElementById(i);
+let L='en',chat=[],busy=false,peeked=false;
+try{L=localStorage.getItem('dya-lang')||L}catch(e){}
+if(!STR[L])L='en';
+const t=k=>(STR[L][k]||STR.en[k]).replace('{svc}',STR[L].svc);
+const sel=$('lang');
+sel.innerHTML=Object.keys(STR).map(k=>`<option value="${k}">${STR[k].lang}</option>`).join('');
+function paint(){
+ document.documentElement.lang=L;sel.value=L;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('q').placeholder=t('ph');$('peek').textContent=t('hi');
+ $('chips').innerHTML='';
+ ['q1','q2','q3','q4'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=t(k);b.onclick=()=>ask(t(k));$('chips').append(b)});
+ draw();
+}
+function draw(){
+ const log=$('log');log.innerHTML='';
+ const add=(c,txt)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=txt;log.append(d)};
+ add('a',t('hi'));
+ chat.forEach(m=>add(m.role==='user'?'u':'a',m.content));
+ if(busy)add('a wt',t('wait'));
+ log.scrollTop=log.scrollHeight;
+ $('chips').style.display=chat.length?'none':'flex';
+}
+function open(e){if(e)e.preventDefault();$('chat').classList.add('on');$('fab').style.display='none';$('peek').style.display='none';peeked=true;setTimeout(()=>$('q').focus(),50)}
+document.querySelectorAll('.openchat').forEach(b=>b.addEventListener('click',open));
+$('peek').addEventListener('click',open);
+$('peek').addEventListener('keydown',e=>{if(e.key==='Enter')open(e)});
+$('x').onclick=()=>{$('chat').classList.remove('on');$('fab').style.display='flex'};
+sel.onchange=()=>{L=sel.value;try{localStorage.setItem('dya-lang',L)}catch(e){}paint();save()};
+setTimeout(()=>{if(!peeked&&!$('chat').classList.contains('on'))$('peek').style.display='block'},2500);
+
+/* Preview on claude.ai uses the page's own AI capability; the real website uses the small server. */
+let samplerP=null;
+function sampler(){if(!samplerP)samplerP=(window.claude&&window.claude.use)?window.claude.use('sample').catch(()=>null):Promise.resolve(null);return samplerP}
+async function viaSample(s,msgs){
+ const names={en:'English',kn:'Kannada',hi:'Hindi',ta:'Tamil',te:'Telugu',ml:'Malayalam',mr:'Marathi'};
+ const conv=msgs.map(m=>(m.role==='user'?'Visitor: ':'Assistant: ')+m.content).join('\n');
+ const r=await s(`${SYSTEM}\n\n[Visitor's chosen language: ${names[L]}]\nConversation so far:\n${conv}\n\nWrite only the assistant's next reply.`,{cache:false});
+ return String(r.text||'').replace(/^Assistant:\s*/,'').replace(/\bclaude\b/gi,'AI').replace(/\banthropic\b/gi,'AI').trim();
+}
+async function viaServer(msgs){
+ const r=await fetch(SERVER,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang:L,messages:msgs})});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===429)throw new Error('full');
+ if(!r.ok||!j.answer)throw new Error('busy');
+ return j.answer;
+}
+async function ask(text){
+ text=String(text||'').trim();if(!text||busy)return;
+ chat.push({role:'user',content:text.slice(0,500)});busy=true;draw();save();
+ let ans;
+ try{const s=await sampler();ans=s?await viaSample(s,chat.slice(-8)):await viaServer(chat.slice(-8))}
+ catch(e){ans=(e&&e.message==='full')?t('full'):t('busy')}
+ chat.push({role:'assistant',content:ans||t('busy')});busy=false;draw();save();
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q');ask(q.value);q.value=''});
+function save(){window.claude?.hot?.snapshot?.(()=>({L,chat}))}
+const start=d=>{if(d&&d.chat){chat=d.chat;L=STR[d.L]?d.L:L}paint()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
