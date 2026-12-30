@@ -50,7 +50,11 @@ footer{background:var(--band);color:#fff;padding:26px 0 96px;font-size:14px}
 footer p{margin:4px 0;opacity:.88}
 /* help assistant */
 #fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;background:var(--saffron);color:#1b1200;border:0;border-radius:99px;min-height:56px;padding:0 20px;font:inherit;font-weight:800;font-size:16px;box-shadow:0 6px 20px #0005;cursor:pointer}
-#peek{position:fixed;right:16px;bottom:84px;z-index:20;max-width:280px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:12px 14px;box-shadow:0 6px 20px #0003;font-size:15px;display:none;cursor:pointer}
+#peek{position:fixed;right:16px;bottom:84px;z-index:20;width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:14px;box-shadow:0 6px 20px #0003;font-size:15px;display:none}
+#peek .pt{display:flex;align-items:start;gap:8px;font-weight:800;margin:0 0 10px}#peek .pt span{margin-right:auto}
+#peek .px{background:none;border:0;color:var(--soft);font:inherit;font-size:20px;line-height:1;min-width:32px;min-height:32px;cursor:pointer}
+#peek .pb{display:block;box-sizing:border-box;text-decoration:none;width:100%;text-align:start;font:inherit;font-size:15px;min-height:44px;margin-top:6px;padding:8px 12px;border:1px solid var(--blue);border-radius:10px;background:none;color:var(--blue);cursor:pointer}
+#peek .pb:hover{background:var(--bub)}
 #chat{position:fixed;right:16px;bottom:16px;z-index:30;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #0006;display:none;flex-direction:column;overflow:hidden}
 #chat.on{display:flex}
 .ch{background:var(--band);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
@@ -139,7 +143,7 @@ form button{min-height:46px}
  <p>Powered by Cell Health and Team Krishna</p>
 </div></footer>
 
-<div id="peek" role="button" tabindex="0"></div>
+<div id="peek" role="dialog" aria-label="Welcome"></div>
 <button id="fab" class="openchat"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span data-t="hT"></span></button>
 <div id="chat" role="dialog" aria-labelledby="chT">
  <div class="ch"><b id="chT" data-t="hT"></b><button id="x" data-t="close"></button></div>
@@ -165,6 +169,11 @@ en: {
  w1d:"Plain red flags from the reports, and where to refer, so the right patient reaches the right doctor in time.",
  w2t:"MBBS doctors",
  w2d:"A specialist's view on your case, with the evidence behind it.",
+ wb:"Welcome! What would you like?",
+ b1:"Learn about our services",
+ b2:"Send a case for an opinion",
+ b3:"Free tools for your patients",
+ b4:"Ask a question",
  svT:"Three services, one aim: careful care that people can afford",
  c1t:"Doctor, your Assistant", c1w:"For doctors", c1d:"Two opinions for each case: an evidence-based AI opinion and a specialist's signed opinion.", c1l:"Open the app",
  svc:"Second Opinion", c2w:"For your patients", c2d:"Your patients can have another doctor look at their reports and explain what they may mean. We never take any commission. The doctor who gives the opinion will not do the operation.", soon:"Opening soon",
@@ -188,6 +197,11 @@ kn: {
  w1d:"ರಿಪೋರ್ಟ್ ನಲ್ಲಿರೋ red flags ಸರಳವಾಗಿ, ಮತ್ತು ಯಾರ ಹತ್ರ ರೆಫರ್ ಮಾಡಬೇಕು ಅಂತ, ಸರಿಯಾದ ಪೇಷೆಂಟ್ ಸರಿಯಾದ ಡಾಕ್ಟರ್ ಹತ್ರ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ತಲುಪೋಕೆ.",
  w2t:"MBBS ಡಾಕ್ಟರ್ ಗಳು",
  w2d:"ನಿಮ್ಮ ಕೇಸ್ ಮೇಲೆ ಸ್ಪೆಷಲಿಸ್ಟ್ ಅಭಿಪ್ರಾಯ, ಅದರ ಹಿಂದಿನ evidence ಜೊತೆ.",
+ wb:"ಸ್ವಾಗತ! ನಿಮಗೆ ಏನು ಬೇಕು?",
+ b1:"ನಮ್ಮ ಸೇವೆಗಳ ಬಗ್ಗೆ ತಿಳ್ಕೊಳ್ಳಿ",
+ b2:"ಅಭಿಪ್ರಾಯಕ್ಕೆ ಕೇಸ್ ಕಳಿಸಿ",
+ b3:"ನಿಮ್ಮ ಪೇಷೆಂಟ್ ಗಳಿಗೆ ಫ್ರೀ ಟೂಲ್ಸ್",
+ b4:"ಪ್ರಶ್ನೆ ಕೇಳಿ",
  svT:"ಮೂರು ಸೇವೆಗಳು, ಒಂದೇ ಗುರಿ: ಎಲ್ಲರಿಗೂ ಎಟುಕುವ ಎಚ್ಚರಿಕೆಯ ಚಿಕಿತ್ಸೆ",
  c1t:"Doctor, your Assistant", c1w:"ಡಾಕ್ಟರ್ ಗಳಿಗೆ", c1d:"ಪ್ರತಿ ಕೇಸ್ ಗೆ ಎರಡು ಅಭಿಪ್ರಾಯ: evidence ಆಧಾರದ AI ಅಭಿಪ್ರಾಯ ಮತ್ತು ಸ್ಪೆಷಲಿಸ್ಟ್ ಸೈನ್ ಮಾಡಿದ ಅಭಿಪ್ರಾಯ.", c1l:"ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
  svc:"ಮತ್ತೊಂದು Opinion", c2w:"ನಿಮ್ಮ ಪೇಷೆಂಟ್ ಗಳಿಗೆ", c2d:"ನಿಮ್ಮ ಪೇಷೆಂಟ್ ಗಳ ರಿಪೋರ್ಟ್ ಇನ್ನೊಬ್ಬ ಡಾಕ್ಟರ್ ನೋಡಿ, ಅದರ ಅರ್ಥ ಏನಿರಬಹುದು ಅಂತ ಹೇಳ್ತಾರೆ. ನಾವು ಯಾವತ್ತೂ ಕಮಿಷನ್ ತಗೊಳ್ಳಲ್ಲ. ಅಭಿಪ್ರಾಯ ಕೊಡೋ ಡಾಕ್ಟರ್ ಆಪರೇಷನ್ ಮಾಡಲ್ಲ.", soon:"ಬೇಗ ಬರುತ್ತೆ",
@@ -211,6 +225,11 @@ hi: {
  w1d:"रिपोर्ट के red flags आसान शब्दों में, और किसके पास रेफर करें, ताकि सही मरीज़ समय पर सही डॉक्टर तक पहुँचे।",
  w2t:"MBBS डॉक्टर",
  w2d:"आपके केस पर स्पेशलिस्ट की राय, उसके पीछे के evidence के साथ।",
+ wb:"स्वागत है! आप क्या चाहेंगे?",
+ b1:"हमारी सेवाओं के बारे में जानें",
+ b2:"राय के लिए केस भेजें",
+ b3:"आपके मरीज़ों के लिए फ्री टूल्स",
+ b4:"सवाल पूछें",
  svT:"तीन सेवाएँ, एक लक्ष्य: ऐसी सावधान देखभाल जो सबकी पहुँच में हो",
  c1t:"Doctor, your Assistant", c1w:"डॉक्टरों के लिए", c1d:"हर केस के लिए दो राय: evidence पर आधारित AI की राय और स्पेशलिस्ट की साइन की हुई राय।", c1l:"ऐप खोलें",
  svc:"दूसरा Opinion", c2w:"आपके मरीज़ों के लिए", c2d:"आपके मरीज़ अपनी रिपोर्ट दूसरे डॉक्टर को दिखा सकते हैं, जो बताते हैं कि उनका क्या मतलब हो सकता है। हम कभी कोई कमीशन नहीं लेते। राय देने वाले डॉक्टर ऑपरेशन नहीं करेंगे।", soon:"जल्द आ रहा है",
@@ -234,6 +253,11 @@ ta: {
  w1d:"ரிப்போர்ட்களில் உள்ள red flags எளிய சொற்களில், எங்கே ரெஃபர் செய்வது என்பதுடன், சரியான நோயாளி சரியான நேரத்தில் சரியான டாக்டரை அடைய.",
  w2t:"MBBS டாக்டர்கள்",
  w2d:"உங்கள் கேஸ் மீது ஸ்பெஷலிஸ்ட் கருத்து, அதன் பின்னுள்ள evidence உடன்.",
+ wb:"வரவேற்கிறோம்! உங்களுக்கு என்ன வேண்டும்?",
+ b1:"எங்கள் சேவைகளைப் பற்றி அறியுங்கள்",
+ b2:"கருத்துக்கு கேஸ் அனுப்புங்கள்",
+ b3:"உங்கள் நோயாளிகளுக்கு இலவச கருவிகள்",
+ b4:"கேள்வி கேளுங்கள்",
  svT:"மூன்று சேவைகள், ஒரே நோக்கம்: எல்லோருக்கும் எட்டும் கவனமான சிகிச்சை",
  c1t:"Doctor, your Assistant", c1w:"டாக்டர்களுக்கு", c1d:"ஒவ்வொரு கேஸுக்கும் இரண்டு கருத்துகள்: evidence அடிப்படையிலான AI கருத்து, ஸ்பெஷலிஸ்ட் கையொப்பமிட்ட கருத்து.", c1l:"ஆப்பைத் திறக்கவும்",
  svc:"இன்னொரு கருத்து", c2w:"உங்கள் நோயாளிகளுக்கு", c2d:"உங்கள் நோயாளிகள் தங்கள் ரிப்போர்ட்களை இன்னொரு டாக்டரிடம் காட்டி, அவற்றின் அர்த்தத்தை அறியலாம். நாங்கள் ஒருபோதும் கமிஷன் வாங்குவதில்லை. கருத்து சொல்லும் டாக்டர் ஆபரேஷன் செய்ய மாட்டார்.", soon:"விரைவில் வருகிறது",
@@ -257,6 +281,11 @@ te: {
  w1d:"రిపోర్టుల్లోని red flags సులభమైన మాటల్లో, ఎవరికి రెఫర్ చేయాలో కూడా, సరైన పేషెంట్ సరైన సమయానికి సరైన డాక్టర్‌ను చేరడానికి.",
  w2t:"MBBS డాక్టర్లు",
  w2d:"మీ కేసుపై స్పెషలిస్ట్ అభిప్రాయం, దాని వెనుక ఉన్న evidence తో.",
+ wb:"స్వాగతం! మీకు ఏమి కావాలి?",
+ b1:"మా సేవల గురించి తెలుసుకోండి",
+ b2:"అభిప్రాయం కోసం కేసు పంపండి",
+ b3:"మీ పేషెంట్లకు ఉచిత టూల్స్",
+ b4:"ప్రశ్న అడగండి",
  svT:"మూడు సేవలు, ఒకే లక్ష్యం: అందరికీ అందుబాటులో ఉండే జాగ్రత్తైన వైద్యం",
  c1t:"Doctor, your Assistant", c1w:"డాక్టర్ల కోసం", c1d:"ప్రతి కేసుకు రెండు అభిప్రాయాలు: evidence ఆధారిత AI అభిప్రాయం, స్పెషలిస్ట్ సంతకం చేసిన అభిప్రాయం.", c1l:"యాప్ తెరవండి",
  svc:"మరో అభిప్రాయం", c2w:"మీ పేషెంట్ల కోసం", c2d:"మీ పేషెంట్లు తమ రిపోర్టులను మరో డాక్టర్‌కు చూపించి, వాటి అర్థం తెలుసుకోవచ్చు. మేము ఎప్పుడూ కమిషన్ తీసుకోము. అభిప్రాయం చెప్పే డాక్టర్ ఆపరేషన్ చేయరు.", soon:"త్వరలో వస్తుంది",
@@ -280,6 +309,11 @@ ml: {
  w1d:"റിപ്പോർട്ടുകളിലെ red flags ലളിതമായി, എവിടെ റഫർ ചെയ്യണമെന്നും, ശരിയായ രോഗി ശരിയായ സമയത്ത് ശരിയായ ഡോക്ടറിലെത്താൻ.",
  w2t:"MBBS ഡോക്ടർമാർ",
  w2d:"നിങ്ങളുടെ കേസിൽ സ്പെഷ്യലിസ്റ്റിന്റെ അഭിപ്രായം, അതിനു പിന്നിലെ evidence സഹിതം.",
+ wb:"സ്വാഗതം! നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?",
+ b1:"ഞങ്ങളുടെ സേവനങ്ങളെക്കുറിച്ച് അറിയൂ",
+ b2:"അഭിപ്രായത്തിനായി കേസ് അയയ്ക്കൂ",
+ b3:"നിങ്ങളുടെ രോഗികൾക്ക് സൗജന്യ ടൂളുകൾ",
+ b4:"ചോദ്യം ചോദിക്കൂ",
  svT:"മൂന്ന് സേവനങ്ങൾ, ഒരേ ലക്ഷ്യം: എല്ലാവർക്കും താങ്ങാവുന്ന ശ്രദ്ധയുള്ള ചികിത്സ",
  c1t:"Doctor, your Assistant", c1w:"ഡോക്ടർമാർക്ക്", c1d:"ഓരോ കേസിനും രണ്ട് അഭിപ്രായങ്ങൾ: evidence അടിസ്ഥാനമാക്കിയ AI അഭിപ്രായം, സ്പെഷ്യലിസ്റ്റ് ഒപ്പിട്ട അഭിപ്രായം.", c1l:"ആപ്പ് തുറക്കുക",
  svc:"രണ്ടാം അഭിപ്രായം", c2w:"നിങ്ങളുടെ രോഗികൾക്ക്", c2d:"നിങ്ങളുടെ രോഗികൾക്ക് അവരുടെ റിപ്പോർട്ടുകൾ മറ്റൊരു ഡോക്ടറെ കാണിച്ച് അവയുടെ അർത്ഥം അറിയാം. ഞങ്ങൾ ഒരിക്കലും കമ്മീഷൻ വാങ്ങുന്നില്ല. അഭിപ്രായം പറയുന്ന ഡോക്ടർ ഓപ്പറേഷൻ ചെയ്യില്ല.", soon:"ഉടൻ വരുന്നു",
@@ -303,6 +337,11 @@ mr: {
  w1d:"रिपोर्टमधले red flags सोप्या शब्दांत, आणि कुठे रेफर करायचं ते, म्हणजे योग्य पेशंट वेळेत योग्य डॉक्टरपर्यंत पोहोचेल.",
  w2t:"MBBS डॉक्टर",
  w2d:"तुमच्या केसवर स्पेशलिस्टचं मत, त्यामागच्या evidence सह.",
+ wb:"स्वागत! तुम्हाला काय हवं आहे?",
+ b1:"आमच्या सेवांबद्दल जाणून घ्या",
+ b2:"मतासाठी केस पाठवा",
+ b3:"तुमच्या पेशंटसाठी फ्री टूल्स",
+ b4:"प्रश्न विचारा",
  svT:"तीन सेवा, एकच ध्येय: सगळ्यांना परवडेल अशी काळजीपूर्वक सेवा",
  c1t:"Doctor, your Assistant", c1w:"डॉक्टरांसाठी", c1d:"प्रत्येक केससाठी दोन मतं: evidence वर आधारित AI चं मत आणि स्पेशलिस्टचं सही केलेलं मत.", c1l:"ॲप उघडा",
  svc:"दुसरं मत", c2w:"तुमच्या पेशंटसाठी", c2d:"तुमचे पेशंट त्यांचे रिपोर्ट दुसऱ्या डॉक्टरांना दाखवून त्यांचा अर्थ जाणून घेऊ शकतात. आम्ही कधीही कमिशन घेत नाही. मत देणारे डॉक्टर ऑपरेशन करणार नाहीत.", soon:"लवकरच येत आहे",
@@ -328,7 +367,13 @@ sel.innerHTML=Object.keys(STR).map(k=>`<option value="${k}">${STR[k].lang}</opti
 function paint(){
  document.documentElement.lang=L;sel.value=L;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
- $('q').placeholder=t('ph');$('peek').textContent=t('hi');
+ $('q').placeholder=t('ph');
+ const pk=$('peek');pk.innerHTML='';
+ const head=document.createElement('p');head.className='pt';const hs=document.createElement('span');hs.textContent=t('wb');const hx=document.createElement('button');hx.className='px';hx.type='button';hx.setAttribute('aria-label',t('close'));hx.textContent='×';hx.onclick=()=>{pk.style.display='none';peeked=true};head.append(hs,hx);pk.append(head);
+ [['b1',()=>{pk.style.display='none';peeked=true;document.getElementById('services').scrollIntoView({behavior:'smooth'})}],
+  ['b2','https://krishnaglendale-cmd.github.io/doctor-assistant/'],
+  ['b3','https://bapu.info'],
+  ['b4',()=>open()]].forEach(([k,f])=>{let b;if(typeof f==='string'){b=document.createElement('a');b.href=f}else{b=document.createElement('button');b.type='button';b.onclick=f}b.className='pb';b.textContent=t(k);pk.append(b)});
  $('chips').innerHTML='';
  ['q1','q2','q3','q4'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=t(k);b.onclick=()=>ask(t(k));$('chips').append(b)});
  draw();
@@ -344,11 +389,9 @@ function draw(){
 }
 function open(e){if(e)e.preventDefault();$('chat').classList.add('on');$('fab').style.display='none';$('peek').style.display='none';peeked=true;setTimeout(()=>$('q').focus(),50)}
 document.querySelectorAll('.openchat').forEach(b=>b.addEventListener('click',open));
-$('peek').addEventListener('click',open);
-$('peek').addEventListener('keydown',e=>{if(e.key==='Enter')open(e)});
 $('x').onclick=()=>{$('chat').classList.remove('on');$('fab').style.display='flex'};
 sel.onchange=()=>{L=sel.value;try{localStorage.setItem('dya-lang',L)}catch(e){}paint();save()};
-setTimeout(()=>{if(!peeked&&!$('chat').classList.contains('on'))$('peek').style.display='block'},2500);
+setTimeout(()=>{if(!peeked&&!$('chat').classList.contains('on'))$('peek').style.display='block'},2000);
 
 /* Preview on claude.ai uses the page's own AI capability; the real website uses the small server. */
 let samplerP=null;
