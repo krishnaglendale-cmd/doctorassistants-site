@@ -157,6 +157,8 @@ form button{min-height:46px}
 <script>
 {
 const SERVER='https://echbukqqyotrojhixgze.supabase.co/functions/v1/site-helper';
+/* Contact number: change it here only (Krish's own number for now, 30 Dec 2026). */
+const PHONE_SHOW='+91 90194 26451', PHONE_WA='919019426451';
 const SYSTEM=/*SYSTEM*/;
 const $=i=>document.getElementById(i);
 let L='en',chat=[],busy=false,peeked=false;
@@ -174,7 +176,8 @@ function paint(){
  [['b1',()=>{pk.style.display='none';peeked=true;document.getElementById('services').scrollIntoView({behavior:'smooth'})}],
   ['b2','https://krishnaglendale-cmd.github.io/doctor-assistant/'],
   ['b3','https://bapu.info'],
-  ['b4',()=>open()]].forEach(([k,f])=>{let b;if(typeof f==='string'){b=document.createElement('a');b.href=f}else{b=document.createElement('button');b.type='button';b.onclick=f}b.className='pb';b.textContent=t(k);pk.append(b)});
+  ['b4',()=>open()],
+  ['b5','https://wa.me/'+PHONE_WA]].forEach(([k,f])=>{let b;if(typeof f==='string'){b=document.createElement('a');b.href=f}else{b=document.createElement('button');b.type='button';b.onclick=f}b.className='pb';b.textContent=t(k)+(k==='b5'?': '+PHONE_SHOW:'');pk.append(b)});
  $('chips').innerHTML='';
  ['q1','q2','q3','q4'].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=t(k);b.onclick=()=>ask(t(k));$('chips').append(b)});
  draw();
