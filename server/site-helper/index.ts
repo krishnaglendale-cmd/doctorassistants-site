@@ -14,7 +14,7 @@ const PER = 12;      // questions per visitor per day
 const TOTAL = 150;   // questions for the whole website per day
 const LANGS: Record<string, string> = { en: 'English', kn: 'Kannada', hi: 'Hindi', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', mr: 'Marathi' };
 
-const BUILT_IN = ['https://krishnaglendale-cmd.github.io', 'https://doctorassistants.com', 'https://www.doctorassistants.com', 'https://doctorassistants.netlify.app', 'https://doctorassistants-site.pages.dev', 'https://doctorassistants.pages.dev'];
+const BUILT_IN = ['https://krishnaglendale-cmd.github.io', 'https://doctorassistants.com', 'https://www.doctorassistants.com', 'https://doctorsassistants.com', 'https://www.doctorsassistants.com', 'https://doctorassistants.netlify.app', 'https://doctorassistants-site.pages.dev', 'https://doctorassistants.pages.dev'];
 function origins(): string[] {
   return BUILT_IN.concat((Deno.env.get('SITE_ORIGINS') || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean));
 }
